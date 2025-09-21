@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Flowers</title>
+  <style>
+    /* Página a pantalla completa y centrada */
+    html, body { height: 100%; margin: 0; }
+    body{
+      display:grid;
+      place-content:center;           /* centro vertical y horizontal */
+      gap: 1.25rem;
+      text-align:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:#fff;
+
+      /* Fondo elegante: gradiente oscuro con halo sutil */
+      background:
+        radial-gradient(1000px 700px at 80% -10%, rgba(124,77,255,.18), transparent 60%),
+        radial-gradient(900px 600px at -10% 100%, rgba(255,111,177,.14), transparent 60%),
+        #0b0b10;
+    }
+
+    /* Frase principal centrada, sin animaciones ni parpadeos */
+    .greetings span{
+      display:block;
+      font-weight:800;
+      font-size: clamp(2rem, 6vw, 4rem);
+      line-height:1.1;
+      letter-spacing:.5px;
+      background: linear-gradient(135deg, #86e8ff, #7c4dff 55%, #ff6fb1);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 16px rgba(124,77,255,.18));
+    }
+
+    .description{ margin-top:.25rem; }
+    .description span{
+      opacity:.95;
+      letter-spacing:.4px;
+      font-size: clamp(1rem, 1.2vw + .4rem, 1.25rem);
+    }
+
+    /* Botón “CLICK AQUÍ” como enlace accesible */
+    .button{ margin-top:.5rem; }
+    .btn{
+      display:inline-block;
+      padding:.9rem 1.25rem;
+      border-radius:999px;
+      text-decoration:none;
+      font-weight:700;
+      letter-spacing:.3px;
+      background:#1f4dff;
+      color:#fff;
+      box-shadow: 0 10px 24px rgba(31,77,255,.25);
+      transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+    }
+    .btn:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(31,77,255,.32);
+      filter: saturate(1.05);
+    }
+    .btn:focus-visible{
+      outline: none;
+      box-shadow: 0 0 0 3px #ffffff33, 0 0 0 6px rgba(31,77,255,.65);
+    }
+  </style>
+</head>
+<body>
+  <div class="greetings">
+    <span>" Para la Flor más bella del jardín "</span>
+  </div>
+
+  <div class="description">
+    <span>ESTE DETALLE ES PARA USTED BONITA</span>
+  </div>
+
+  <div class="button">
+    <a class="btn" href="flower.html">CLICK AQUÍ</a>
+  </div>
+  <script>
+  document.getElementById('go').addEventListener('click', () => {
+    sessionStorage.setItem('allowBgm','1'); // señal para flower.html
+  });
+</script>
+</body>
+</html>
